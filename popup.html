@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дневник EDURB — сессия</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <img class="logo" src="icons/icon48.png" alt="" width="40" height="40">
+      <div class="header-text">
+        <h1>Дневник EDURB</h1>
+        <p>Вход через Госуслуги</p>
+      </div>
+    </header>
+
+    <section id="statusCard" class="card status-card">
+      <div class="status-main">
+        <span id="dot" class="dot"></span>
+        <div class="status-copy">
+          <div id="statusTitle" class="status-title">Проверяю сессию…</div>
+          <div id="statusDesc" class="status-desc">Подождите пару секунд</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="token-row">
+        <span class="token-label">Доступ к дневнику</span>
+        <span id="tokenInfo" class="token-info">—</span>
+      </div>
+      <div id="lastRefresh" class="last-refresh"></div>
+    </section>
+
+    <section class="actions">
+      <button id="openBtn" class="btn btn-primary" type="button">Открыть дневник</button>
+      <div class="actions-row">
+        <button id="refreshBtn" class="btn btn-secondary" type="button">Продлить сессию</button>
+        <button id="forgetBtn" class="btn btn-danger" type="button">Забыть</button>
+      </div>
+    </section>
+
+    <label class="card switch-card" for="enabledToggle">
+      <span class="switch-copy">
+        <span class="switch-title">Поддерживать сессию</span>
+        <span class="switch-subtitle">Продлевать в фоне, пока Chrome открыт</span>
+      </span>
+      <input id="enabledToggle" type="checkbox" checked>
+      <span class="slider" aria-hidden="true"></span>
+    </label>
+
+    <p class="note">
+      Снимок cookie хранится только в этом браузере. Пароль и коды Госуслуг расширение не видит.
+    </p>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
